@@ -65,6 +65,8 @@
       new THREE.MeshStandardMaterial({ color: 0xff0000 })  // lava
       new THREE.MeshStandardMaterial({ color: 0xffffff })  // snow
       new THREE.MeshStandardMaterial({ color: 0xff00ff })  // magic
+      new THREE.MeshStandardMaterial({ color: 0xffff00 })  // gold
+      new THREE.MeshStandardMaterial({ color: 0x00ffff })  // ice
     ];
 
     const blocks = [];
@@ -82,8 +84,8 @@
     }
 
     // Make a small grassy island with a few hills.
-    for (let x = -15; x <= 15; x++) {
-      for (let z = -15; z <= 15; z++) {
+    for (let x = -8; x <= 8; x++) {
+      for (let z = -8; z <= ; z++) {
         const height = Math.max(0, Math.floor(
           1 + 1.5 * Math.sin(x * 0.45) * Math.cos(z * 0.4)
         ));
@@ -132,7 +134,7 @@
 
     document.addEventListener("keydown", event => {
       keys[event.code] = true;
-      if (event.key >= "1" && event.key <= "8") {
+      if (event.key >= "1" && event.key <= "9") {
         selectedBlock = Number(event.key) - 1;
       }
       if (event.code === "Space") event.preventDefault();
