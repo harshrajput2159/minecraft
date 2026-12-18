@@ -85,7 +85,7 @@
 
     // Make a small grassy island with a few hills.
     for (let x = -8; x <= 8; x++) {
-      for (let z = -8; z <= ; z++) {
+      for (let z = -8; z <= 8; z++) {
         const height = Math.max(0, Math.floor(
           1 + 1.5 * Math.sin(x * 0.45) * Math.cos(z * 0.4)
         ));
@@ -134,7 +134,7 @@
 
     document.addEventListener("keydown", event => {
       keys[event.code] = true;
-      if (event.key >= "1" && event.key <= "4") {
+      if (event.key >= "1" && event.key <= "") {
         selectedBlock = Number(event.key) - 1;
       }
       if (event.code === "Space") event.preventDefault();
