@@ -29,10 +29,10 @@
   <div id="help">
     <b>BLOCK WORLD 3D</b><br>
     Click game to start · WASD: move · Space: jump<br>
-    Left click: mine · Right click: place · 1–4: choose block
+    Left click: mine · Right click: place · 1–8: choose block
   </div>
   <div id="crosshair">+</div>
-  <div id="message">Click anywhere to play</div>
+  <div id="message">let's play!</div>
 
   <script type="module">
     import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
@@ -61,6 +61,10 @@
       new THREE.MeshStandardMaterial({ color: 0x8b5a2b }), // dirt
       new THREE.MeshStandardMaterial({ color: 0x888888 }), // stone
       new THREE.MeshStandardMaterial({ color: 0xd7b64a })  // sand
+      new THREE.MeshStandardMaterial({ color: 0x0000ff })  // water
+      new THREE.MeshStandardMaterial({ color: 0xff0000 })  // lava
+      new THREE.MeshStandardMaterial({ color: 0xffffff })  // snow
+      new THREE.MeshStandardMaterial({ color: 0xff00ff })  // magic
     ];
 
     const blocks = [];
@@ -78,8 +82,8 @@
     }
 
     // Make a small grassy island with a few hills.
-    for (let x = -8; x <= 8; x++) {
-      for (let z = -8; z <= 8; z++) {
+    for (let x = -15; x <= 15; x++) {
+      for (let z = -15; z <= 15; z++) {
         const height = Math.max(0, Math.floor(
           1 + 1.5 * Math.sin(x * 0.45) * Math.cos(z * 0.4)
         ));
@@ -128,7 +132,7 @@
 
     document.addEventListener("keydown", event => {
       keys[event.code] = true;
-      if (event.key >= "1" && event.key <= "4") {
+      if (event.key >= "1" && event.key <= "8") {
         selectedBlock = Number(event.key) - 1;
       }
       if (event.code === "Space") event.preventDefault();
